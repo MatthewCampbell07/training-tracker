@@ -143,7 +143,7 @@ def test_golf_mobility_on_non_gym_days_only(events):
     mob = [d.date() for d in starts(events, "Golf mobility")]
     lift_days = {e["DTSTART"].dt.date() for e in events if str(e["SUMMARY"]).startswith(("Session", "Retest"))}
     rest = {d for d in (START + timedelta(days=i) for i in range(84))
-            if (d.weekday() == 4 and d >= REST_FROM) or d in MOVED.values()}
+            if (d.weekday() == 4 and d >= REST_FROM) or d in MOVED.values() or d == date(2026, 11, 22)}
     assert len(mob) == 84 - 35 - len(rest - lift_days)
     assert not set(mob) & (lift_days | rest)
     times = {d: t.astimezone(LONDON).strftime("%H:%M") for d, t in zip(mob, starts(events, "Golf mobility"))}

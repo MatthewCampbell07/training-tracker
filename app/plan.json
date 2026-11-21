@@ -945,6 +945,7 @@
       "note": "Golf Saturday"
     }
   ],
+  "restDates": ["2026-11-22"],
   "restDays": {
     "from": "2026-11-13",
     "days": [

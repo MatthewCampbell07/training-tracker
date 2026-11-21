@@ -375,4 +375,6 @@ test('Fridays from 13 Nov and days a session moved away from are rest days', asy
   assert.equal(habitDue(mob, '2026-11-14', plan, settings), false);  // Sat 14 Nov, session moved away (golf)
   assert.equal(scheduledSession('2026-11-15', plan, settings), 'C');
   assert.equal(habitDue(mob, '2026-11-16', plan, settings), true);   // Monday as normal
+  assert.equal(habitDue(mob, '2026-11-22', plan, settings), false);  // one-off rest date, wiped after a big Saturday
+  assert.equal(habitDue(core, '2026-11-22', plan, settings), false);
 });

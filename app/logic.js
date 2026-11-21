@@ -203,6 +203,7 @@ export function habitDone(state, iso, habitId) {
 export function isRestDay(iso, plan) {
   const rest = plan.restDays;
   if (rest && iso >= rest.from && rest.days.includes(dayOfWeek(iso))) return true;
+  if ((plan.restDates || []).includes(iso)) return true;
   return (plan.moves || []).some((m) => m.from === iso);
 }
 

@@ -131,6 +131,8 @@ def is_rest_day(d: date, plan) -> bool:
     rest = plan.get("restDays")
     if rest and d.isoformat() >= rest["from"] and int(js_dow(d)) in rest["days"]:
         return True
+    if d.isoformat() in plan.get("restDates", []):
+        return True
     return any(m["from"] == d.isoformat() for m in plan.get("moves", []))
 
 
