@@ -105,6 +105,8 @@ def test_weigh_ins_four_a_week_and_12_reviews(events):
 
 def test_nothing_after_week_12(events):
     for e in events:
+        if str(e["SUMMARY"]) == "Golf screen retest":  # deliberately 5 to 6 weeks after the 1 Dec screen
+            continue
         d = e["DTSTART"].dt
         d = d.date() if isinstance(d, datetime) else d
         assert d <= END, e["SUMMARY"]
@@ -165,3 +167,11 @@ def test_core_added_to_mobility_from_9_nov(events):
     assert str(mob[date(2026, 11, 9)]["SUMMARY"]) == "Golf mobility, then core"
     assert mob[date(2026, 11, 9)]["DTEND"].dt - mob[date(2026, 11, 9)]["DTSTART"].dt == timedelta(minutes=35)
     assert date(2026, 11, 10) not in mob
+
+
+def test_golf_screen_retest_event(events):
+    retest = [e for e in events if str(e["SUMMARY"]) == "Golf screen retest"]
+    assert len(retest) == 1
+    start = retest[0]["DTSTART"].dt.astimezone(LONDON)
+    assert start.date() == date(2027, 1, 10) and start.strftime("%H:%M") == "10:00"
+    assert "Left leg balance" in str(retest[0]["DESCRIPTION"])

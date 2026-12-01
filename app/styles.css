@@ -343,3 +343,5 @@ select { font: 600 16px var(--font); color: var(--ink); background: var(--bg); b
 .rec-compare tbody th { text-align: left; font-weight: 500; color: var(--muted); }
 .rec-compare td { font-size: 17px; font-weight: 800; }
 .rec-trend text { font: 600 10px var(--font); fill: var(--muted); }
+.warm-item { margin: 10px 0; }
+.warm-item .fine { margin: 2px 0 4px; }

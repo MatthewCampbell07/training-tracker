@@ -268,6 +268,24 @@ test('every mobility drill has steps', () => {
   for (const ex of plan.sessions.M.exercises) assert.ok(plan.howTo[ex.id]?.steps?.length >= 3, ex.id);
 });
 
+test('each mobility drill says which screen result it targets and has an easier version', () => {
+  for (const ex of plan.sessions.M.exercises) {
+    assert.ok(ex.why?.length > 20, `${ex.id} why`);
+    assert.ok(ex.easier?.length > 10, `${ex.id} easier`);
+  }
+});
+
+test('golf warm-up items have steps and a reason, and the screen has a retest date', () => {
+  const { warmup, screen } = plan.sessions.M;
+  assert.ok(warmup.items.length >= 4 && warmup.items.length <= 6);
+  for (const w of warmup.items) {
+    assert.ok(plan.howTo[w.id]?.steps?.length >= 3, w.id);
+    assert.ok(w.why?.length > 20, `${w.id} why`);
+  }
+  assert.equal(screen.baseline.length, 5);
+  assert.ok(screen.retest > screen.date);
+});
+
 test('mobility is only due on non-gym days, and gym days do not break its streak', () => {
   const mob = plan.habits.find((h) => h.id === 'mobility');
   assert.equal(L.habitDue(mob, '2026-10-12', plan, settings), false); // Monday, Session A

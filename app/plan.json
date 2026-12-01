@@ -395,47 +395,137 @@
       ]
     },
     "M": {
-      "title": "Golf mobility: hip turn, not sway",
+      "title": "Posture and lead side: mobility, then strength",
       "mobility": true,
-      "intro": "Your hip shape (retroverted) limits how far your hips turn inward. These drills will not change the bone. They help you use the range you have and turn instead of slide. Keep your feet flared, as your physio said.",
+      "intro": "Built from your TPI screen on 1 Dec. Physio order: the first three get you into position, the rest teach you to hold it. Nothing should hurt. If your left shoulder, neck or forearm grumbles, use the easier version, and stop that exercise if it still hurts. Feet turned out for anything standing.",
       "exercises": [
         {
-          "id": "mob_90_90",
-          "name": "90/90 hip switches",
-          "dose": "2 x 8 switches",
-          "cue": "Sit tall. Only go as far as is comfortable on the inward-turning side."
+          "id": "mob_seated_rot",
+          "name": "Seated chair rotation, knees squeezed",
+          "dose": "2 x 8 each way, 3rd set turning left",
+          "cue": "Arms crossed, sit tall, turn from the breastbone. Stop just before the cramp.",
+          "why": "Seated trunk rotation was red, left worse. Squeezing your knees locks your hips and lower back, so the turn has to come from your upper back.",
+          "easier": "Smaller turn, and hold the end for 2 sec instead of pushing further."
         },
         {
           "id": "mob_hip_flexor",
-          "name": "Half kneeling hip flexor stretch",
+          "name": "Half kneeling hip flexor stretch, tail tucked",
           "dose": "2 x 30 sec each side",
-          "cue": "Pelvis tucked, kneeling glute squeezed, ribs down."
+          "cue": "Tuck your tail under first, squeeze the kneeling glute, ribs down. The stretch is the front of the back hip.",
+          "why": "Your physio found extra arch in your lower back, and the screen found it tight there. Tight hip flexors pull the pelvis into that arch.",
+          "easier": "Put a cushion under the knee and shorten the stride."
         },
         {
-          "id": "mob_hip_rot",
-          "name": "Standing hip rotations",
-          "dose": "5 each way, each leg",
-          "cue": "Hand on a wall, pelvis level and still."
+          "id": "phys_upper_trap",
+          "name": "Upper trap stretch (physio)",
+          "dose": "2 x 30 sec each side",
+          "cue": "Standing, arm straight down by your side, shoulder blade back. Tip your head away gently.",
+          "why": "Your physio set this, and cervical rotation was sore at the back of the neck on the left. Easing the neck first makes the shoulder blade work below easier to hold.",
+          "easier": "Smaller head tilt. Skip the left side if it makes the neck sore."
         },
         {
-          "id": "mob_tspine",
-          "name": "Half kneeling thoracic rotation",
-          "dose": "2 x 8 each side",
-          "cue": "Arms crossed, hips square, turn from the breastbone."
+          "id": "mob_rrl",
+          "name": "Reach, roll and lift",
+          "dose": "2 x 6 each side, left first, 3 sec lift",
+          "cue": "Sit back on your heels so your lower back can't help. Thumb up, lift the arm off the floor just a few centimetres.",
+          "why": "Reach, roll and lift was red on the left and amber on the right. Doing the test as a drill trains the lower trap that tilts your shoulder blade back.",
+          "easier": "Leave the hand on the floor and just make it light, as if lifting a sheet of paper."
         },
         {
-          "id": "mob_separation",
-          "name": "Hip and chest separation in golf posture",
-          "dose": "2 x 10 each way",
-          "cue": "Turn one half while the other stays still."
+          "id": "phys_wall_hold",
+          "name": "Wall shoulder blade hold (physio)",
+          "dose": "6 x 10 sec, longer holds as you can",
+          "cue": "Palms on the wall, arms straight. Chin tucked, shoulder blades drawn together, step back and roll the shoulders back. Pelvis tucked under.",
+          "why": "Your physio's exercise for exactly what the screen found: shoulder blades sitting wide, head forward and lower back arched. It holds all three in the right place at once.",
+          "easier": "Stand closer to the wall and do shorter holds."
         },
         {
-          "id": "mob_no_sway",
-          "name": "No-sway turn drill",
-          "dose": "2 x 10 slow turns",
-          "cue": "Trail hip turns back and behind, not sideways into the stick."
+          "id": "mob_er_iso",
+          "name": "Doorframe external rotation hold, elbow at side",
+          "dose": "3 x 10 sec each arm, half effort",
+          "cue": "Elbow tucked to your side, bent to 90. Press the back of your hand into the doorframe. Nothing moves.",
+          "why": "90/90 in golf posture showed no external rotation either side. Starting with the elbow at your side builds it without the arm-out-to-the-side position that has hurt before.",
+          "easier": "Left arm: a quarter effort, or right arm only until your physio has checked the left."
+        },
+        {
+          "id": "mob_wall_press",
+          "name": "Lead leg wall press",
+          "dose": "3 x 20 sec standing on left, 2 x 20 sec on right",
+          "cue": "Stand side-on to a wall on your left leg. Lift the right knee to hip height and press it into the wall. Hips level, left glute working.",
+          "why": "Left-leg balance was 9 sec and the bridge was shaky on the left glute. Your left leg is your lead side, the post you turn into through impact.",
+          "easier": "Lighter press, or a fingertip on a chair."
+        },
+        {
+          "id": "phys_rot_knee_bend",
+          "name": "Rotational knee bend (physio)",
+          "dose": "3 rounds of the 3 reaches, slow",
+          "cue": "Three weights on the floor about 2 and a half feet apart. Reach left with the right hand, in front with both, right with the left hand. Don't let the knee cave across your body.",
+          "why": "Your physio's rotation drill, and it trains what your lessons are working on: turning over a stable leg instead of the knee and trunk collapsing inward.",
+          "easier": "Put the weights on a chair or step so you don't bend as far."
         }
-      ]
+      ],
+      "warmup": {
+        "title": "Golf warm-up, 7 min",
+        "intro": "Before golf, the range or a lesson. Then build up with half swings.",
+        "items": [
+          {
+            "id": "gw_pelvic_tilt",
+            "name": "Pelvic tilts in golf posture",
+            "dose": "10 slow, finish flat",
+            "why": "Pelvic tilt was amber and your lower back arches. Finding flat at address stops the arch carrying into the swing."
+          },
+          {
+            "id": "gw_chest_turn",
+            "name": "Chest turns in golf posture, club across chest",
+            "dose": "8 each way",
+            "why": "Torso rotation in golf posture was red. Turns your upper back while the hips stay quiet."
+          },
+          {
+            "id": "mob_wall_slide",
+            "name": "Wall slides, no lift-off",
+            "dose": "8 slow",
+            "why": "Wakes up the shoulder blade muscles before you swing."
+          },
+          {
+            "id": "gw_balance",
+            "name": "Left leg balance",
+            "dose": "2 x 20 sec eyes open, then 1 eyes closed",
+            "why": "Left-leg balance with eyes closed was 9 sec. Normal is 25 or more."
+          },
+          {
+            "id": "gw_step_turn",
+            "name": "Step and turn into the lead hip, club in hands",
+            "dose": "8 slow half swings",
+            "why": "Your rotation stalled through impact. This rehearses turning onto a stable left leg, feet turned out, turn not sway."
+          }
+        ]
+      },
+      "screen": {
+        "date": "2026-12-01",
+        "retest": "2027-01-10",
+        "baseline": [
+          {
+            "test": "90/90 in golf posture",
+            "result": "No external rotation either side"
+          },
+          {
+            "test": "Reach, roll and lift",
+            "result": "Left barely moves, right lifts a little"
+          },
+          {
+            "test": "Seated trunk rotation",
+            "result": "Limited both ways, left worse, cramps at end range"
+          },
+          {
+            "test": "Left leg balance, eyes closed",
+            "result": "9 sec (right 16 sec, normal 25+)"
+          },
+          {
+            "test": "Bridge with leg extension",
+            "result": "Shaky on the left glute"
+          }
+        ]
+      }
     },
     "K": {
       "title": "Core circuit: strength and six pack",
@@ -894,6 +984,120 @@
         "Keep breathing. Stop when your hips start to sag."
       ],
       "video": "front plank proper form"
+    },
+    "phys_wall_hold": {
+      "steps": [
+        "Rest your palms on a wall at shoulder height, arms straight.",
+        "Tuck your chin and draw your shoulder blades together.",
+        "Step your feet away from the wall and roll your shoulders back, keeping your pelvis tucked under.",
+        "Hold 10 sec, relax, repeat. Build towards longer holds."
+      ]
+    },
+    "phys_upper_trap": {
+      "steps": [
+        "Stand tall with your arm straight down by your side and that shoulder blade drawn back.",
+        "Gently tip your head away from that arm, ear towards the other shoulder.",
+        "Hold 30 sec. You should feel a stretch along the top of the shoulder, not pain.",
+        "Do both sides."
+      ]
+    },
+    "phys_rot_knee_bend": {
+      "steps": [
+        "Put three cones or weights on the floor in an arc about 2 and a half feet apart.",
+        "Bend your knees and reach to the left one with your right hand.",
+        "Come up, then reach to the middle one with both hands.",
+        "Come up, then reach to the right one with your left hand. Keep your knees pointing over your toes, not across your body."
+      ]
+    },
+    "mob_seated_rot": {
+      "steps": [
+        "Sit near the front of a chair, feet flat and turned out a little.",
+        "Squeeze a cushion or rolled towel between your knees, cross your arms on your chest and sit tall.",
+        "Turn your chest one way, leading with your breastbone. Your knees should not move.",
+        "Stop where it starts to feel cramped, breathe out, come back to the middle and turn the other way."
+      ],
+      "video": "seated thoracic rotation knees squeeze"
+    },
+    "mob_rrl": {
+      "steps": [
+        "Kneel and sit back on your heels. Forehead on a rolled towel or the back of your right hand.",
+        "Reach your left arm forward on the floor, thumb pointing up.",
+        "Roll the thumb up towards the ceiling, then lift the whole arm a few centimetres. Hold 3 sec.",
+        "Keep your bum on your heels and your head down. Lower slowly, then swap sides."
+      ],
+      "video": "TPI reach roll and lift drill"
+    },
+    "mob_wall_slide": {
+      "steps": [
+        "Stand facing a wall, one foot back. Forearms on the wall, elbows at shoulder width.",
+        "Keep your ribs down and lower back flat, not arched.",
+        "Slide your forearms up the wall into a Y, as far as is comfortable.",
+        "At the top, lift them a finger-width off the wall for 3 sec, then slide back down."
+      ],
+      "video": "wall slide lift off serratus lower trap"
+    },
+    "mob_er_iso": {
+      "steps": [
+        "Stand in a doorway with your elbow tucked against your side, bent to 90 degrees, thumb up.",
+        "Put the back of your hand against the doorframe.",
+        "Press outwards at about half effort for 10 sec. Your arm should not move.",
+        "Keep your shoulder down and back, away from your ear. Rest 10 sec, repeat, then swap arms."
+      ],
+      "video": "isometric shoulder external rotation doorway"
+    },
+    "mob_wall_press": {
+      "steps": [
+        "Stand side-on to a wall with your left side furthest from it, standing on your left leg.",
+        "Lift your right knee to hip height so the outside of the knee touches the wall.",
+        "Press the knee into the wall. You should feel the outside of your left hip working.",
+        "Keep your hips level and your standing knee soft. Hold, rest, then turn round for the other side."
+      ],
+      "video": "standing hip abduction wall press isometric"
+    },
+    "mob_wrist_hinge": {
+      "steps": [
+        "Sit with your forearm on your thigh, hand off the knee, thumb up.",
+        "Hold a light dumbbell by one end so the weight sticks out in front of your thumb.",
+        "Tip the weight up and back towards you using only the wrist, then lower slowly.",
+        "Stop short of any cramp. Do one hand, then the other."
+      ],
+      "video": "radial deviation wrist hammer exercise"
+    },
+    "gw_pelvic_tilt": {
+      "steps": [
+        "Get into golf posture with a club across your hips.",
+        "Tip your pelvis forward so your lower back arches a little, then tuck it under so your back flattens.",
+        "Move slowly. Your chest and knees stay still.",
+        "Finish with your back flat, not arched. That is your address position."
+      ],
+      "video": "TPI pelvic tilt drill golf posture"
+    },
+    "gw_chest_turn": {
+      "steps": [
+        "Get into golf posture, feet turned out, with a club held across your chest.",
+        "Turn your chest back as if making a backswing. Your hips stay as still as you can.",
+        "Turn through to the finish side the same way.",
+        "Breathe out as you turn and keep your head steady."
+      ],
+      "video": "golf posture thoracic rotation club across chest"
+    },
+    "gw_balance": {
+      "steps": [
+        "Stand next to a wall or chair on your left leg, knee soft, feet turned out a little.",
+        "Hold 20 sec with your eyes open, twice.",
+        "Then close your eyes and count how long you last before you need to touch down.",
+        "Do one eyes-open round on the right to finish."
+      ],
+      "video": "single leg balance eyes closed progression"
+    },
+    "gw_step_turn": {
+      "steps": [
+        "Hold a club in golf posture, feet turned out.",
+        "Make a slow half backswing, turning not swaying.",
+        "As you come down, feel your weight move into your left heel and your left hip turn behind you.",
+        "Finish posted on the left leg, chest facing the target, and hold for 2 sec."
+      ],
+      "video": "golf lead leg post drill rotation"
     }
   },
   "wakeDefaults": {
@@ -945,7 +1149,9 @@
       "note": "Golf Saturday"
     }
   ],
-  "restDates": ["2026-11-22"],
+  "restDates": [
+    "2026-11-22"
+  ],
   "restDays": {
     "from": "2026-11-13",
     "days": [

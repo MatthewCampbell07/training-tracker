@@ -217,9 +217,25 @@ function mobilityCard(ex, plan, ticked) {
     <h3>${esc(ex.name)}</h3>
     <div class="sub num">${esc(ex.dose)}</div>
     <div class="cue">${esc(ex.cue)}</div>
+    ${ex.why ? `<p class="fine"><b>Why:</b> ${esc(ex.why)}</p>` : ''}
+    ${ex.easier ? `<p class="fine"><b>Sore or too hard:</b> ${esc(ex.easier)}</p>` : ''}
     ${howToHtml(plan, ex.id)}
     <button class="habit mob-tick" data-action="mob-tick" data-ex="${ex.id}" aria-pressed="${ticked}"><span class="tick" aria-hidden="true"></span><span class="label">Done</span></button>
   </section>`;
+}
+
+// Before golf, the range or a lesson. Collapsed so it doesn't crowd the main block.
+function golfWarmupHtml(plan, warmup) {
+  if (!warmup) return '';
+  const items = warmup.items.map((w) => `<div class="warm-item"><b>${esc(w.name)}</b>, <span class="num">${esc(w.dose)}</span>
+    <p class="fine">${esc(w.why)}</p>${howToHtml(plan, w.id)}</div>`).join('');
+  return `<details class="card warm"><summary>${esc(warmup.title)}</summary><p class="fine">${esc(warmup.intro)}</p><div class="warm-list">${items}</div></details>`;
+}
+
+function screenHtml(screen) {
+  if (!screen) return '';
+  const rows = screen.baseline.map((b) => `<li><b>${esc(b.test)}:</b> ${esc(b.result)}</li>`).join('');
+  return `<details class="card warm"><summary>Retest ${esc(fmtDate(screen.retest))}</summary><p class="fine">Where you started on ${esc(fmtDate(screen.date))}. Film the retest so you can compare.</p><ul>${rows}</ul></details>`;
 }
 
 function mobilityView(ctx, letters) {
@@ -232,10 +248,12 @@ function mobilityView(ctx, letters) {
     : '<button class="btn red block" data-action="finish">Finish mobility</button>';
   return {
     title: 'Golf mobility',
-    sub: `${fmtDate(date)}. About 20 min`,
+    sub: `${fmtDate(date)}. About ${plan.calendar.mobilityMinutes} min`,
     nav: ['day-prev', 'day-next'],
     body: `<div class="chips" role="group" aria-label="Choose session">${chips}</div>
       <div class="banner blue">${esc(m.intro)}</div>
+      ${screenHtml(m.screen)}
+      ${golfWarmupHtml(plan, m.warmup)}
       ${m.exercises.map((ex) => mobilityCard(ex, plan, Boolean(day.mobTicks?.[ex.id]))).join('')}
       ${finish}`,
   };

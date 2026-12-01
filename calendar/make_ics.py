@@ -238,8 +238,9 @@ def build(plan, start: date, golf_from: date | None, stamp: str) -> str:
                  rrule=f"FREQ=DAILY;UNTIL={until}", alarm_before=0, stamp=stamp)
 
     # Golf mobility on non-gym days, grouped by time (weekday evenings, weekend mornings).
-    mob_desc = "About 20 min. In the Training app: tap the Golf mobility card on Today.\n\n" + \
-        "\n".join(f"{ex['name']}: {ex['dose']}" for ex in plan["sessions"]["M"]["exercises"])
+    m = plan["sessions"]["M"]
+    mob_desc = f"About {cal['mobilityMinutes']} min. In the Training app: tap the Golf mobility card on Today.\n\n" + \
+        "\n".join(f"{ex['name']}: {ex['dose']}" for ex in m["exercises"])
     core_from = next((h.get("from") for h in plan["habits"] if h["id"] == "core"), None)
     k = plan["sessions"]["K"]
     core_desc = (f"\n\nThen the core circuit, {k['rounds']} rounds, about {cal['coreMinutes']} min. "
@@ -255,6 +256,13 @@ def build(plan, start: date, golf_from: date | None, stamp: str) -> str:
         minutes = cal["mobilityMinutes"] + (cal["coreMinutes"] if with_core else 0)
         out += event(f"mobility-{d:%Y%m%d}", title, d, cal["mobilityTimes"][js_dow(d)], minutes,
                      mob_desc + (core_desc if with_core else ""), alarm_before=0, stamp=stamp)
+
+    screen = m.get("screen")
+    if screen:
+        out += event("golf-screen-retest", "Golf screen retest", date.fromisoformat(screen["retest"]), "10:00", 30,
+                     f"Redo these from your TPI screen on {date.fromisoformat(screen['date']):%d %B} and film them. Then tell Claude the results.\n\n" +
+                     "\n".join(f"{b['test']}: was {b['result']}" for b in screen["baseline"]),
+                     alarm_before=0, stamp=stamp)
 
     first_review = start + timedelta(days=(6 - start.weekday()) % 7)
     out += event("weekly-review", "Weekly review", first_review, cal["reviewTime"], 15,
