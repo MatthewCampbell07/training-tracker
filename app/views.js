@@ -224,12 +224,12 @@ function mobilityCard(ex, plan, ticked) {
   </section>`;
 }
 
-// Before golf, the range or a lesson. Collapsed so it doesn't crowd the main block.
-function golfWarmupHtml(plan, warmup) {
-  if (!warmup) return '';
-  const items = warmup.items.map((w) => `<div class="warm-item"><b>${esc(w.name)}</b>, <span class="num">${esc(w.dose)}</span>
+// Short drill lists (golf warm-up, free moment). Collapsed so they don't crowd the main block.
+function drillListHtml(plan, list) {
+  if (!list) return '';
+  const items = list.items.map((w) => `<div class="warm-item"><b>${esc(w.name)}</b>, <span class="num">${esc(w.dose)}</span>
     <p class="fine">${esc(w.why)}</p>${howToHtml(plan, w.id)}</div>`).join('');
-  return `<details class="card warm"><summary>${esc(warmup.title)}</summary><p class="fine">${esc(warmup.intro)}</p><div class="warm-list">${items}</div></details>`;
+  return `<details class="card warm"><summary>${esc(list.title)}</summary><p class="fine">${esc(list.intro)}</p><div class="warm-list">${items}</div></details>`;
 }
 
 function screenHtml(screen) {
@@ -252,8 +252,9 @@ function mobilityView(ctx, letters) {
     nav: ['day-prev', 'day-next'],
     body: `<div class="chips" role="group" aria-label="Choose session">${chips}</div>
       <div class="banner blue">${esc(m.intro)}</div>
+      ${drillListHtml(plan, m.quick)}
+      ${drillListHtml(plan, m.warmup)}
       ${screenHtml(m.screen)}
-      ${golfWarmupHtml(plan, m.warmup)}
       ${m.exercises.map((ex) => mobilityCard(ex, plan, Boolean(day.mobTicks?.[ex.id]))).join('')}
       ${finish}`,
   };

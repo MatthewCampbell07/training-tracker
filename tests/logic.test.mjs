@@ -275,6 +275,15 @@ test('each mobility drill says which screen result it targets and has an easier 
   }
 });
 
+test('free moment version is short, and every item has steps and a reason', () => {
+  const { quick } = plan.sessions.M;
+  assert.ok(quick.items.length >= 3 && quick.items.length <= 5);
+  for (const q of quick.items) {
+    assert.ok(plan.howTo[q.id]?.steps?.length >= 3, q.id);
+    assert.ok(q.why?.length > 20, `${q.id} why`);
+  }
+});
+
 test('golf warm-up items have steps and a reason, and the screen has a retest date', () => {
   const { warmup, screen } = plan.sessions.M;
   assert.ok(warmup.items.length >= 4 && warmup.items.length <= 6);

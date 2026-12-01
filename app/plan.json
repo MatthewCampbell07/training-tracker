@@ -525,6 +525,42 @@
             "result": "Shaky on the left glute"
           }
         ]
+      },
+      "quick": {
+        "title": "Free moment, 4 min",
+        "intro": "No kit, no floor, works at a desk. Do it whenever you think of it, as often as you like. It doesn't count towards anything, so there's no streak to break.",
+        "items": [
+          {
+            "id": "phys_wall_hold",
+            "name": "Wall shoulder blade hold (physio)",
+            "dose": "3 x 10 sec",
+            "why": "Your physio's main position: chin back, shoulder blades flat, pelvis tucked. The tightness across your neck builds when your head drifts forward, and this pulls it back."
+          },
+          {
+            "id": "phys_upper_trap",
+            "name": "Upper trap stretch (physio)",
+            "dose": "30 sec each side",
+            "why": "Eases the top of the shoulders, where that neck tightness sits. Your physio set it 3 times a day, so a free moment is the right time for it."
+          },
+          {
+            "id": "mob_seated_rot",
+            "name": "Seated chair rotation, knees squeezed",
+            "dose": "5 each way",
+            "why": "Seated trunk rotation was red. Any chair works, so it fits the office."
+          },
+          {
+            "id": "phys_wrist_flexor",
+            "name": "Wrist flexor stretch on a desk (physio)",
+            "dose": "30 sec",
+            "why": "Your wrists cramp at end range, and your physio set this as often as possible."
+          },
+          {
+            "id": "gw_balance",
+            "name": "Left leg balance",
+            "dose": "30 sec, eyes closed if you're safe",
+            "why": "Left leg balance was 9 sec against a normal of 25+. Little and often is how balance improves, so do it while the kettle boils."
+          }
+        ]
       }
     },
     "K": {
@@ -1098,6 +1134,14 @@
         "Finish posted on the left leg, chest facing the target, and hold for 2 sec."
       ],
       "video": "golf lead leg post drill rotation"
+    },
+    "phys_wrist_flexor": {
+      "steps": [
+        "Stand at a table or desk with your palms flat on it, fingers pointing back towards you if comfortable.",
+        "Keep your elbows straight and your shoulder blades back.",
+        "Lean back gently until you feel a stretch in the front of your forearms. Hold 30 sec.",
+        "Ease off if your left forearm gets sore on the outside."
+      ]
     }
   },
   "wakeDefaults": {
