@@ -57,17 +57,18 @@ def test_35_lifts_on_the_right_days_with_right_week_numbers(events):
             assert title.startswith(expected[d.weekday()])
 
 
-def test_deload_tag_only_on_weeks_6_and_12(events):
+def test_deload_tag_only_on_deload_weeks(events):
     for e in events:
         title = str(e["SUMMARY"])
         if title.startswith(("Session", "Retest")):
             week = (e["DTSTART"].dt.date() - START).days // 7 + 1
-            assert ("(deload)" in title) == (week in (6, 12)), title
+            assert ("(deload)" in title) == (week in PLAN["deloadWeeks"]), title
 
 
 def test_deload_all_day_banners(events):
     deloads = sorted((e["DTSTART"].dt, e["DTEND"].dt) for e in events if str(e["SUMMARY"]).startswith("Deload"))
-    assert deloads == [(date(2026, 11, 5), date(2026, 11, 12)), (date(2026, 12, 17), date(2026, 12, 24))]
+    assert deloads == [(date(2026, 11, 5), date(2026, 11, 12)), (date(2026, 12, 10), date(2026, 12, 17)),
+                       (date(2026, 12, 17), date(2026, 12, 24))]
 
 
 def test_clock_change_keeps_local_times(events):
@@ -145,7 +146,7 @@ def test_golf_mobility_on_non_gym_days_only(events):
     mob = [d.date() for d in starts(events, "Golf mobility")]
     lift_days = {e["DTSTART"].dt.date() for e in events if str(e["SUMMARY"]).startswith(("Session", "Retest"))}
     rest = {d for d in (START + timedelta(days=i) for i in range(84))
-            if (d.weekday() == 4 and d >= REST_FROM) or d in MOVED.values() or d == date(2026, 11, 22)}
+            if (d.weekday() == 4 and d >= REST_FROM) or d in MOVED.values() or d.isoformat() in PLAN["restDates"]}
     assert len(mob) == 84 - 35 - len(rest - lift_days)
     assert not set(mob) & (lift_days | rest)
     times = {d: t.astimezone(LONDON).strftime("%H:%M") for d, t in zip(mob, starts(events, "Golf mobility"))}

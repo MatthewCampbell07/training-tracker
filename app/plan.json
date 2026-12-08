@@ -3,6 +3,7 @@
   "weeks": 12,
   "deloadWeeks": [
     6,
+    11,
     12
   ],
   "retestWeek": 12,
@@ -1197,10 +1198,18 @@
       "to": "2026-12-06",
       "time": "10:00",
       "note": "Busy Saturday after a lesson and poor sleep"
+    },
+    {
+      "from": "2026-12-12",
+      "to": "2026-12-13",
+      "time": "10:00",
+      "note": "Golf Saturday"
     }
   ],
   "restDates": [
-    "2026-11-22"
+    "2026-11-22",
+    "2026-12-08",
+    "2026-12-09"
   ],
   "restDays": {
     "from": "2026-11-13",

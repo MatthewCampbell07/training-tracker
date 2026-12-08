@@ -69,7 +69,9 @@ test('upper body priority lifts get a 4th set in weeks 7 to 11 only', () => {
   const press = plan.sessions.A.exercises.find((e) => e.id === 'floor_press');
   assert.equal(L.setsFor(press, 6, plan, false), 2);
   assert.equal(L.setsFor(press, 7, plan, false), 4);
-  assert.equal(L.setsFor(press, 11, plan, false), 4);
+  assert.equal(L.setsFor(press, 10, plan, false), 4);
+  assert.equal(L.setsFor(press, 11, { ...plan, deloadWeeks: [6, 12] }, false), 4);
+  assert.equal(L.setsFor(press, 11, plan, false), 2); // week 11 became a deload, 8 Dec (burnt out)
   assert.equal(L.setsFor(press, 12, plan, false), 2);
   assert.equal(L.setsFor(press, 8, plan, true), 2);
   assert.equal(L.setsFor(goblet, 8, plan, false), 3);
