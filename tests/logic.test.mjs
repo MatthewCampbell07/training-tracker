@@ -340,9 +340,9 @@ test('mobility moves to the new non-gym days', () => {
   assert.equal(L.habitDue(mob, '2026-10-20', plan, settings), false);  // Tue, Session A
 });
 
-test('the full block badge counts the 35 planned sessions', () => {
+test('the full block badge counts the planned sessions, less cancelled ones', () => {
   const b = badges(empty(), plan, '2026-10-20').find((x) => x.id === 'all_sessions');
-  assert.equal(b.target, 35);
+  assert.equal(b.target, 34); // 35 planned, Tue 8 Dec cancelled as a rest date
 });
 
 test('a one-off move shifts a session to another day', async () => {
@@ -406,4 +406,5 @@ test('Fridays from 13 Nov and days a session moved away from are rest days', asy
   assert.equal(habitDue(mob, '2026-11-16', plan, settings), true);   // Monday as normal
   assert.equal(habitDue(mob, '2026-11-22', plan, settings), false);  // one-off rest date, wiped after a big Saturday
   assert.equal(habitDue(core, '2026-11-22', plan, settings), false);
+  assert.equal(scheduledSession('2026-12-08', plan, settings), null); // rest date cancels a lift day too
 });

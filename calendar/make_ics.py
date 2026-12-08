@@ -116,7 +116,7 @@ def schedule_for(d: date, plan) -> dict:
 def lift_on(d: date, plan, golf: bool):
     """(letter, time, source day) for a date after one-off moves (same rule as scheduledSession)."""
     moves = plan.get("moves", [])
-    if any(m["from"] == d.isoformat() for m in moves):
+    if any(m["from"] == d.isoformat() for m in moves) or d.isoformat() in plan.get("restDates", []):
         return None, None, d
     move = next((m for m in moves if m["to"] == d.isoformat()), None)
     src = date.fromisoformat(move["from"]) if move else d

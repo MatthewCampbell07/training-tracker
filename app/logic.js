@@ -73,7 +73,7 @@ function normalLetter(iso, plan) {
 // One-off moves (plan.moves) shift a single session to another day.
 export function scheduledSession(iso, plan, settings) {
   const moves = plan.moves || [];
-  if (moves.some((m) => m.from === iso)) return null;
+  if (moves.some((m) => m.from === iso) || (plan.restDates || []).includes(iso)) return null;
   const moved = moves.find((m) => m.to === iso);
   return weeklySession(moved ? moved.from : iso, plan, settings);
 }

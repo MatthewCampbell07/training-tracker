@@ -18,6 +18,7 @@ RETEST = date(2026, 12, 22)
 SWITCH = date(2026, 10, 19)  # lifting moves from Mon/Wed/Fri to Tue/Thu/Sat
 PLAN = json.loads((ROOT / "app" / "plan.json").read_text())
 REST_FROM = date(2026, 11, 13)  # Fridays are full rest days from here
+LIFTS = 34  # 35 planned, less Tue 8 Dec (rest date, burnt out)
 MOVED = {date.fromisoformat(m["to"]): date.fromisoformat(m["from"]) for m in PLAN.get("moves", [])}
 
 
@@ -40,9 +41,9 @@ def events(tmp_path_factory):
     return expand(build(tmp_path_factory.mktemp("ics")))
 
 
-def test_35_lifts_on_the_right_days_with_right_week_numbers(events):
+def test_planned_lifts_on_the_right_days_with_right_week_numbers(events):
     lifts = [e for e in events if str(e["SUMMARY"]).startswith(("Session", "Retest"))]
-    assert len(lifts) == 35
+    assert len(lifts) == LIFTS
     old = {0: "Session A", 2: "Session B", 4: "Session C"}
     new = {1: "Session A", 3: "Session B", 5: "Session C"}
     for e in lifts:
@@ -126,7 +127,7 @@ def test_golf_mode_drops_fridays_and_uses_2_sets(tmp_path):
     before = [e for e in lifts if e["DTSTART"].dt.date() < date(2026, 11, 16)]
     after = [e for e in lifts if e["DTSTART"].dt.date() >= date(2026, 11, 16)]
     assert len(before) == 19
-    assert len(after) == 11 and {e["DTSTART"].dt.weekday() for e in after} == {1, 3}
+    assert len(after) == 10 and {e["DTSTART"].dt.weekday() for e in after} == {1, 3}
     assert all("Golf mode" in str(e["DESCRIPTION"]) for e in after)
 
 
@@ -147,7 +148,7 @@ def test_golf_mobility_on_non_gym_days_only(events):
     lift_days = {e["DTSTART"].dt.date() for e in events if str(e["SUMMARY"]).startswith(("Session", "Retest"))}
     rest = {d for d in (START + timedelta(days=i) for i in range(84))
             if (d.weekday() == 4 and d >= REST_FROM) or d in MOVED.values() or d.isoformat() in PLAN["restDates"]}
-    assert len(mob) == 84 - 35 - len(rest - lift_days)
+    assert len(mob) == 84 - LIFTS - len(rest - lift_days)
     assert not set(mob) & (lift_days | rest)
     times = {d: t.astimezone(LONDON).strftime("%H:%M") for d, t in zip(mob, starts(events, "Golf mobility"))}
     assert all(t == ("10:00" if d.weekday() >= 5 else "21:00") for d, t in times.items())
