@@ -127,7 +127,8 @@ def test_golf_mode_drops_fridays_and_uses_2_sets(tmp_path):
     before = [e for e in lifts if e["DTSTART"].dt.date() < date(2026, 11, 16)]
     after = [e for e in lifts if e["DTSTART"].dt.date() >= date(2026, 11, 16)]
     assert len(before) == 19
-    assert len(after) == 10 and {e["DTSTART"].dt.weekday() for e in after} == {1, 3}
+    days = {MOVED.get(e["DTSTART"].dt.date(), e["DTSTART"].dt.date()).weekday() for e in after}  # by original day
+    assert len(after) == 10 and days == {1, 3}
     assert all("Golf mode" in str(e["DESCRIPTION"]) for e in after)
 
 

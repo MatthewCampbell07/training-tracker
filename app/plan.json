@@ -1204,6 +1204,12 @@
       "to": "2026-12-13",
       "time": "10:00",
       "note": "Golf Saturday"
+    },
+    {
+      "from": "2026-12-10",
+      "to": "2026-12-11",
+      "time": "10:00",
+      "note": "Away in Crail, no bench"
     }
   ],
   "restDates": [
